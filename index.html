@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .numero {
+      font-size: 48px;
+      font-weight: bold;
+      color: #3B7F3B;
+    }
+    .texto {
+      font-size: 18px;
+      color: #444;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="numero" id="total">...</div>
+  <div class="texto">gramos de plástico ahorrados 🌱</div>
+
+  <script>
+    fetch("https://docs.google.com/spreadsheets/d/e/2PACX-1vRSnx82QeCSTgZqiAOfSnR_t0R17NAQqX81ko4ErchLHTHGOUV_Vw_UaHbjpQEp-A_kJBfYvjmuVVrn/pub?output=csv")
+      .then(response => response.text())
+      .then(csv => {
+        const rows = csv.trim().split("\n");
+        const lastRow = rows[rows.length - 1].split(",");
+        const total = lastRow[lastRow.length - 1];
+        document.getElementById("total").innerText = total;
+      })
+      .catch(() => {
+        document.getElementById("total").innerText = "0";
+      });
+  </script>
+
+</body>
+</html>
